@@ -8,6 +8,7 @@ const KEY = 'md_lang';
 const DICT: Record<string, Record<Lang, string>> = {
   // header / nav
   'nav.flats': { ru: 'Квартиры', kk: 'Пәтерлер', en: 'Apartments' },
+  'nav.equipment': { ru: 'Оборудование', kk: 'Жабдық', en: 'Equipment' },
   'nav.how': { ru: 'Как это работает', kk: 'Қалай жұмыс істейді', en: 'How it works' },
   'nav.calc': { ru: 'Калькулятор', kk: 'Калькулятор', en: 'Calculator' },
   'nav.about': { ru: 'О компании', kk: 'Компания туралы', en: 'About' },
@@ -34,7 +35,7 @@ const DICT: Record<string, Record<Lang, string>> = {
   'hero.badge': { ru: 'Аренда с выкупом · Казахстан', kk: 'Сатып алу құқығымен жалға алу · Қазақстан', en: 'Rent-to-own · Kazakhstan' },
   'hero.h1a': { ru: 'Квартира в собственность', kk: 'Пәтер меншікке', en: 'Own your apartment' },
   'hero.h1b': { ru: 'без ипотеки', kk: 'ипотекасыз', en: 'without a mortgage' },
-  'hero.p': { ru: 'Живите в своей квартире уже сегодня и выкупайте её постепенно. Без подтверждения дохода, взнос от 30%, срок до 30 лет, платёж снижается со временем.', kk: 'Пәтеріңізде бүгіннен бастап тұрыңыз және оны біртіндеп сатып алыңыз. Табысты растаусыз, бастапқы жарна 30%-дан, мерзімі 30 жылға дейін, төлем уақыт өте азаяды.', en: 'Move in today and buy it out step by step. No income proof, 30% down, up to 30 years, payments go down over time.' },
+  'hero.p': { ru: 'MD приобретёт для вас выбранную вами квартиру, и вы сможете жить в ней уже сегодня и выкупать её постепенно. Без подтверждения дохода, взнос от 30%, срок до 30 лет, платёж снижается со временем.', kk: 'MD сіз таңдаған пәтерді сіз үшін сатып алады: онда бүгіннен бастап тұрып, оны біртіндеп сатып аласыз. Табысты растаусыз, бастапқы жарна 30%-дан, мерзімі 30 жылға дейін, төлем уақыт өте азаяды.', en: 'MD buys the apartment you choose for you: move in today and buy it out step by step. No income proof, 30% down, up to 30 years, payments go down over time.' },
   'hero.cta': { ru: 'Узнать мой лимит за 2 минуты', kk: '2 минутта лимитімді білу', en: 'Check my limit in 2 minutes' },
   'hero.cta2': { ru: 'Смотреть квартиры', kk: 'Пәтерлерді қарау', en: 'Browse apartments' },
   'hero.f1': { ru: 'Без справок о доходах', kk: 'Табыс анықтамасыз', en: 'No income proof' },

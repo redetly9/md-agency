@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Percent, CalendarDays, UserCheck, Search, FileSignature, KeyRound, Home, Check, X } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Percent, CalendarDays, UserCheck, Search, FileSignature, KeyRound, Home, Check, X, Factory } from 'lucide-react';
 import Button from '@/components/v2/Button';
 import MiniCalc from '@/components/v2/MiniCalc';
 import ListingsPreview from '@/components/v2/ListingsPreview';
@@ -172,6 +172,23 @@ export default function HomePage() {
         <div className="mt-8"><ListingsPreview limit={9} all /></div>
       </section>
 
+      {/* EQUIPMENT */}
+      <section className="v2-container pb-14 sm:pb-20">
+        <div className="v2-card p-6 sm:p-8 border-brand-light bg-brand-soft flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex items-start gap-4">
+            <span className="w-11 h-11 shrink-0 rounded-xl bg-white text-brand flex items-center justify-center"><Factory /></span>
+            <div>
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Промышленное оборудование в аренду с выкупом</h2>
+              <p className="mt-2 text-ink-2 leading-relaxed max-w-2xl">Новая рубрика: MD выкупает для вас оборудование у производителя. Срок от 5 до 30 лет, взнос от 35%, лимита по стоимости нет. Производителям — размещение в каталоге.</p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Button size="lg" href="/equipment">Смотреть оборудование <ArrowRight size={18} /></Button>
+            <Button size="lg" variant="secondary" href="/equipment#suppliers">Производителям</Button>
+          </div>
+        </div>
+      </section>
+
       {/* COMPARE */}
       <section className="bg-ink text-ink">
         <div className="v2-container py-14 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
@@ -234,6 +251,7 @@ export default function HomePage() {
         <div className="v2-container py-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between text-sm text-ink-3">
           <div className="flex items-center gap-2"><span className="w-7 h-7 rounded-lg bg-brand text-ink text-[10px] font-extrabold flex items-center justify-center">MD</span>© {new Date().getFullYear()} md.kz · Rent · Live · Own</div>
           <div className="flex gap-5">
+            <Link href="/equipment" className="hover:text-ink">Оборудование</Link>
             <Link href="/sellers" className="hover:text-ink">Продавцам</Link>
             <Link href="/about" className="hover:text-ink">О компании</Link>
             <Link href="/legal" className="hover:text-ink">Юридическая схема</Link>

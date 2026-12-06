@@ -13,6 +13,7 @@ import { useT, LangSwitch } from './i18n';
 
 const NAV = [
   { href: '/catalog', key: 'nav.flats' },
+  { href: '/equipment', key: 'nav.equipment' },
   { href: '/arenda-s-vykupom', key: 'nav.terms' },
   { href: '/sellers', key: 'nav.sellers' },
   { href: '/investors', key: 'nav.investors' },
@@ -45,7 +46,7 @@ export default function Header() {
         </div>
         <nav className="hidden md:flex items-center gap-1">
           {NAV.map(n => (
-            <Link key={n.href} href={n.href} className="px-3 py-2 rounded-lg text-[15px] text-ink-2 hover:text-ink hover:bg-slate-100 transition">{t(n.key)}</Link>
+            <Link key={n.href} href={n.href} className={`${n.href === '/about' ? 'hidden lg:block ' : ''}px-2 lg:px-3 py-2 rounded-lg text-sm lg:text-[15px] whitespace-nowrap text-ink-2 hover:text-ink hover:bg-slate-100 transition`}>{t(n.key)}</Link>
           ))}
         </nav>
         <div className="hidden md:flex items-center gap-2">
