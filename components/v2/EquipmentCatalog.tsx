@@ -44,10 +44,10 @@ export default function EquipmentCatalog() {
           const q = quoteEquipment(e.price, EQ_TERMS.downs[0], 120, EQ_TERMS.rateMin);
           return (
             <Link key={e.id} href={`/equipment/${e.id}`} className="group v2-card overflow-hidden hover:shadow-[0_20px_40px_-24px_rgba(15,23,42,0.35)] transition flex flex-col">
-              <div className="relative aspect-[4/3] bg-slate-100 overflow-hidden">
+              <div className={`relative bg-slate-100 overflow-hidden ${e.images?.[0] ? 'aspect-[4/3]' : 'aspect-[16/9]'}`}>
                 {e.images?.[0]
                   ? <img src={e.images[0]} alt="" className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
-                  : <div className="w-full h-full flex items-center justify-center text-ink-3">{ICONS[e.category] || ICONS.other}</div>}
+                  : <div className="w-full h-full flex items-center justify-center bg-brand-soft text-brand [&>svg]:w-12 [&>svg]:h-12 [&>svg]:stroke-[1.5]">{ICONS[e.category] || ICONS.other}</div>}
                 {e.price > 0 && <span className="absolute top-2 left-2 px-2 py-1 rounded-lg bg-white/90 backdrop-blur text-[11px] font-semibold text-brand">от {fmt(q.monthly)} ₸/мес</span>}
               </div>
               <div className="p-3 sm:p-4">

@@ -71,7 +71,7 @@ export default function EquipmentPage() {
 
       <section id="catalog" className="v2-container py-14 sm:py-20 scroll-mt-20">
         <h2 className="v2-h2">Каталог оборудования</h2>
-        <p className="mt-2 text-ink-2 max-w-2xl">Оборудование от производителей: от медицинского до нефтегазового. Не нашли нужное — оставьте заявку, подберём под вашу задачу.</p>
+        <p className="mt-2 text-ink-2 max-w-2xl">Оборудование поставляется под заказ: цена и комплектация рассчитываются по запросу. Не нашли нужное — оставьте заявку, подберём под вашу задачу.</p>
         <div className="mt-8"><EquipmentCatalog /></div>
       </section>
 
