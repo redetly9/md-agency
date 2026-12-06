@@ -39,6 +39,10 @@ export default function HomePage() {
               <Button size="lg" href="/catalog"><T k="hero.choose" /> <ArrowRight size={18} className="shrink-0" /></Button>
               <Button size="lg" variant="secondary" href="/sellers"><T k="hero.sell" /></Button>
               <Button size="lg" variant="secondary" href="/investors"><T k="hero.invest" /></Button>
+              <div className="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <Button size="lg" variant="secondary" href="/equipment#catalog"><T k="hero.eqChoose" /></Button>
+                <Button size="lg" variant="secondary" href="/equipment#suppliers"><T k="hero.eqSell" /></Button>
+              </div>
             </div>
             <Link href="/start" className="mt-4 inline-flex items-center gap-1 text-brand font-semibold"><T k="hero.cta" /> <ArrowRight size={16} /></Link>
             <div className="mt-8 grid grid-cols-1 xs:grid-cols-3 gap-2 max-w-lg">

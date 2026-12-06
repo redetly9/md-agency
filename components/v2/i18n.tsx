@@ -17,6 +17,8 @@ const DICT: Record<string, Record<Lang, string>> = {
   'hero.choose': { ru: 'Выбрать квартиру', kk: 'Пәтер таңдау', en: 'Choose apartment' },
   'hero.sell': { ru: 'Выставить квартиру', kk: 'Пәтер шығару', en: 'List apartment' },
   'hero.invest': { ru: 'Стать инвестором', kk: 'Инвестор болу', en: 'Become investor' },
+  'hero.eqChoose': { ru: 'Выбрать оборудование', kk: 'Жабдық таңдау', en: 'Choose equipment' },
+  'hero.eqSell': { ru: 'Выставить оборудование', kk: 'Жабдық шығару', en: 'List equipment' },
   'stats.rent': { ru: 'аренда от остатка, снижается по третям срока', kk: 'қалдықтан жалдау ақысы, мерзімнің үштен бірінде азаяды', en: 'rent on the balance, drops every third of the term' },
   'stats.term': { ru: 'срок выкупа на ваш выбор', kk: 'сатып алу мерзімі таңдауыңызша', en: 'buyout term of your choice' },
   'stats.after': { ru: 'платёж ниже через 10 лет при сроке 30 лет', kk: '30 жыл мерзімде 10 жылдан кейін төлем төмен', en: 'lower payment after 10 years on a 30-year term' },
