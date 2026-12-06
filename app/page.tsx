@@ -40,7 +40,7 @@ export default function HomePage() {
               <Button size="lg" variant="secondary" href="/sellers"><T k="hero.sell" /></Button>
               <Button size="lg" variant="secondary" href="/investors"><T k="hero.invest" /></Button>
               <div className="sm:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <Button size="lg" variant="secondary" href="/equipment#catalog"><T k="hero.eqChoose" /></Button>
+                <Button size="lg" variant="secondary" href="/equipment#conditions"><T k="hero.eqChoose" /></Button>
                 <Button size="lg" variant="secondary" href="/equipment#suppliers"><T k="hero.eqSell" /></Button>
               </div>
             </div>
