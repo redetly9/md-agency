@@ -2,9 +2,10 @@
 
 import { usePathname } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
+import { CONTACT } from './contacts';
 
 // WhatsApp менеджера: 8 707 700 41 14 в международном формате
-const PHONE = '77077004114';
+const PHONE = CONTACT.whatsapp;
 
 export default function WhatsAppButton() {
   const pathname = usePathname() || '';

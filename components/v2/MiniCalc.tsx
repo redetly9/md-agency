@@ -95,6 +95,10 @@ export default function MiniCalc({ compact = false, withSchedule = false }: { co
               <Info size={14} className="shrink-0 mt-0.5 text-ink-3" />
               <span>Выкуп {fmt(q.principal)} ₸ каждый месяц идёт в вашу долю. Аренда считается от остатка {fmt(q.remaining)} ₸ и снижается: 0,8% → 0,4% → 0,168%. Всего за срок {fmt(totalPaid)} ₸, из них {fmt(q.remaining)} ₸ в собственность.</span>
             </div>
+            <div className="mt-4 rounded-xl bg-white border border-line p-3 flex items-center justify-between gap-3">
+              <div className="text-xs text-ink-2 leading-snug">Полная стоимость для вас<br /><span className="text-ink-3">взнос {fmt(q.down)} ₸ + выкуп {fmt(q.remaining)} ₸ + аренда {fmt(totalRent)} ₸</span></div>
+              <div className="text-lg font-extrabold text-ink tabular-nums whitespace-nowrap">{fmt(q.down + totalPaid)} ₸</div>
+            </div>
             {!compact && (
               <div className="mt-6 flex flex-col sm:flex-row gap-2">
                 {withSchedule

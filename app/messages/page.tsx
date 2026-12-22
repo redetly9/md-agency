@@ -1,6 +1,7 @@
 import { Mail, Phone, MessageCircle } from 'lucide-react';
 import Faq from '@/components/v2/Faq';
 import LeadForm from '@/components/v2/LeadForm';
+import { CONTACT } from '@/components/v2/contacts';
 
 export const metadata = { title: 'Вопросы и ответы — MD' };
 
@@ -37,8 +38,9 @@ export default function MessagesPage() {
         <div className="space-y-4 lg:sticky lg:top-24">
           <LeadForm title="Задать вопрос" subtitle="Клиентам, инвесторам и партнёрам. Ответим по указанному контакту." context="messages" kind="question" />
           <div className="v2-card p-5 space-y-3 text-sm">
-            <div className="flex items-center gap-3 text-ink-2"><Mail size={18} className="text-brand" /> support@md.kz</div>
-            <a href="https://api.whatsapp.com/send?phone=77077004114" target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-ink-2 hover:text-brand"><Phone size={18} className="text-brand" /> +7 (707) 700-41-14 · WhatsApp</a>
+            <a href={CONTACT.phoneHref} className="flex items-center gap-3 text-ink-2 hover:text-brand"><Phone size={18} className="text-brand" /> {CONTACT.phone}</a>
+            <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-3 text-ink-2 hover:text-brand"><Mail size={18} className="text-brand" /> {CONTACT.email}</a>
+            <a href={`https://api.whatsapp.com/send?phone=${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-ink-2 hover:text-brand"><MessageCircle size={18} className="text-brand" /> Написать в WhatsApp</a>
           </div>
         </div>
       </div>

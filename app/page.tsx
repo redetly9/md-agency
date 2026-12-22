@@ -1,10 +1,11 @@
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck, Percent, CalendarDays, UserCheck, Search, FileSignature, KeyRound, Home, Check, X, Factory } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Percent, CalendarDays, UserCheck, Search, FileSignature, KeyRound, Home, Check, X, Factory, Phone, Mail } from 'lucide-react';
 import Button from '@/components/v2/Button';
 import MiniCalc from '@/components/v2/MiniCalc';
 import ListingsPreview from '@/components/v2/ListingsPreview';
 import Faq from '@/components/v2/Faq';
 import T from '@/components/v2/T';
+import { CONTACT } from '@/components/v2/contacts';
 
 const FAQ = [
   { q: 'Как получить квартиру в аренду с выкупом?', a: 'Выберите квартиру из предложений MD, пройдите предварительное одобрение, внесите первоначальный взнос от 30% и заключите договор аренды с последующим выкупом. Вы заселяетесь сразу и ежемесячно платите аренду и часть выкупа. После полной оплаты квартира переходит в вашу собственность.' },
@@ -15,7 +16,7 @@ const FAQ = [
 ];
 
 const LD = [
-  { '@context': 'https://schema.org', '@type': 'Organization', name: 'MD', alternateName: 'md.kz', url: 'https://marketplacedeposit.com', logo: 'https://marketplacedeposit.com/opengraph-image', areaServed: 'KZ' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: 'MD', alternateName: 'md.kz', url: 'https://marketplacedeposit.com', logo: 'https://marketplacedeposit.com/opengraph-image', areaServed: 'KZ', telephone: '+77077004114', email: 'capital61@gmail.com' },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 
@@ -251,6 +252,10 @@ export default function HomePage() {
         <div className="v2-container pt-8 text-sm text-ink-3 flex flex-wrap gap-x-4 gap-y-1">
           <span>Аренда с выкупом:</span>
           {[['astana', 'Астана'], ['almaty', 'Алматы'], ['shymkent', 'Шымкент'], ['karaganda', 'Караганда'], ['aktobe', 'Актобе']].map(([s, n]) => <Link key={s} href={`/gorod/${s}`} className="hover:text-ink">{n}</Link>)}
+        </div>
+        <div className="v2-container pt-4 text-sm text-ink-2 flex flex-wrap gap-x-5 gap-y-1">
+          <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-brand"><Phone size={15} className="text-brand" />{CONTACT.phone}</a>
+          <a href={`mailto:${CONTACT.email}`} className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-brand"><Mail size={15} className="text-brand" />{CONTACT.email}</a>
         </div>
         <div className="v2-container py-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between text-sm text-ink-3">
           <div className="flex items-center gap-2"><span className="w-7 h-7 rounded-lg bg-brand text-ink text-[10px] font-extrabold flex items-center justify-center">MD</span>© {new Date().getFullYear()} md.kz · Rent · Live · Own</div>

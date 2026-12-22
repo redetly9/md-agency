@@ -83,6 +83,10 @@ export default function EquipmentCalc({ fixedPrice, cta = '#lead' }: { fixedPric
             <Info size={14} className="shrink-0 mt-0.5 text-ink-3" />
             <span>Предварительный расчёт. Выкуп {fmt(q.principal)} ₸ каждый месяц идёт в счёт стоимости оборудования, аренда {fmtRate(rate)} годовых считается от остатка {fmt(q.remaining)} ₸. Ставка, страхование и сервисное обслуживание фиксируются в договоре.</span>
           </div>
+          <div className="mt-4 rounded-xl bg-white border border-line p-3 flex items-center justify-between gap-3">
+            <div className="text-xs text-ink-2 leading-snug">Полная стоимость для вас<br /><span className="text-ink-3">взнос + выкуп + аренда за срок + комиссия</span></div>
+            <div className="text-lg font-extrabold text-ink tabular-nums whitespace-nowrap">{fmt(price + q.totalRent + q.commission)} ₸</div>
+          </div>
           <Button href={cta} size="lg" full className="mt-6">Оставить заявку с этими условиями <ArrowRight size={16} /></Button>
         </div>
       </div>
