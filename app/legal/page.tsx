@@ -1,6 +1,7 @@
 import { FileSignature, ShieldCheck, KeyRound, Scale, Undo2, Building2 } from 'lucide-react';
 import LeadForm from '@/components/v2/LeadForm';
 import Faq from '@/components/v2/Faq';
+import RefundExplainer from '@/components/v2/RefundExplainer';
 
 export const metadata = { title: 'Юридическая схема аренды с выкупом — MD', description: 'Кто собственник на каждом этапе, что фиксируется в договоре, что происходит при досрочном выкупе или выходе из сделки.' };
 
@@ -33,6 +34,11 @@ export default function LegalPage() {
             <li key={i} className="v2-card p-5"><div className="flex items-center justify-between"><span className="w-11 h-11 rounded-xl bg-brand-light text-brand flex items-center justify-center">{icon}</span><span className="text-xs font-bold text-ink-3">0{i + 1}</span></div><div className="mt-4 font-bold text-ink">{t as string}</div><div className="mt-1.5 text-sm text-ink-2 leading-relaxed">{d as string}</div></li>
           ))}
         </ol>
+      </section>
+      <section id="refund" className="v2-container pb-14 sm:pb-20 scroll-mt-20">
+        <h2 className="v2-h2">Что возвращается при выходе из договора</h2>
+        <p className="mt-2 text-ink-2 max-w-2xl">Взнос и выкупные платежи — это ваши накопления в квартире. Аренда — плата за проживание.</p>
+        <div className="mt-6"><RefundExplainer /></div>
       </section>
       <section className="bg-slate-50 border-y border-line">
         <div className="v2-container py-14 grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">

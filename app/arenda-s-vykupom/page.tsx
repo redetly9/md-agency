@@ -3,6 +3,9 @@ import { ArrowRight, Percent, CalendarDays, UserCheck, ShieldCheck, Home, Check,
 import Button from '@/components/v2/Button';
 import MiniCalc from '@/components/v2/MiniCalc';
 import LeadForm from '@/components/v2/LeadForm';
+import PaymentExamples from '@/components/v2/PaymentExamples';
+import EarlyBuyoutCalc from '@/components/v2/EarlyBuyoutCalc';
+import RentVsOwnCalc from '@/components/v2/RentVsOwnCalc';
 
 export const metadata = { title: 'Аренда с выкупом — MD', description: 'Квартира в собственность без ипотеки: взнос от 30%, срок до 30 лет, платёж снижается со временем.' };
 
@@ -58,6 +61,15 @@ export default function ArendaPage() {
           <h2 className="v2-h2">Рассчитайте свой вариант</h2>
           <p className="mt-2 text-ink-2">Платёж состоит из выкупа и аренды. Аренда считается от остатка после взноса и снижается по третям срока: 0,8% → 0,4% → 0,168% в месяц.</p>
           <div className="mt-8"><MiniCalc withSchedule /></div>
+          <h3 id="examples" className="mt-12 text-xl sm:text-2xl font-extrabold tracking-tight text-ink scroll-mt-20">Готовые примеры</h3>
+          <p className="mt-2 text-ink-2">Три типовых варианта с полной стоимостью — без скрытых строк.</p>
+          <div className="mt-6"><PaymentExamples /></div>
+          <h3 id="early" className="mt-12 text-xl sm:text-2xl font-extrabold tracking-tight text-ink scroll-mt-20">Досрочный выкуп</h3>
+          <p className="mt-2 text-ink-2">Выкупить квартиру можно в любой момент по остатку. Посмотрите, сколько останется доплатить и сколько аренды вы не заплатите.</p>
+          <div className="mt-6"><EarlyBuyoutCalc /></div>
+          <h3 id="rent-vs-own" className="mt-12 text-xl sm:text-2xl font-extrabold tracking-tight text-ink scroll-mt-20">Съём или выкуп</h3>
+          <p className="mt-2 text-ink-2">Сравните, что останется у вас через несколько лет, если снимать жильё и если выкупать его.</p>
+          <div className="mt-6"><RentVsOwnCalc /></div>
         </div>
       </section>
 

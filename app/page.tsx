@@ -6,6 +6,7 @@ import ListingsPreview from '@/components/v2/ListingsPreview';
 import Faq from '@/components/v2/Faq';
 import T from '@/components/v2/T';
 import { CONTACT } from '@/components/v2/contacts';
+import RefundExplainer from '@/components/v2/RefundExplainer';
 
 const FAQ = [
   { q: 'Как получить квартиру в аренду с выкупом?', a: 'Выберите квартиру из предложений MD, пройдите предварительное одобрение, внесите первоначальный взнос от 30% и заключите договор аренды с последующим выкупом. Вы заселяетесь сразу и ежемесячно платите аренду и часть выкупа. После полной оплаты квартира переходит в вашу собственность.' },
@@ -147,7 +148,8 @@ export default function HomePage() {
           </div>
           <p className="mt-4 text-ink-2 leading-relaxed max-w-3xl">Ваши деньги защищены договором. Первоначальный взнос вносится только после подписания договора аренды с выкупом, а порядок возврата прописан в нём заранее, ещё до оплаты.</p>
           <p className="mt-3 text-ink-2 leading-relaxed max-w-3xl">Если вы решите выйти из сделки, первоначальный взнос и платежи, внесённые в счёт выкупа, возвращаются в порядке и в сроки, указанные в договоре. Перед подписанием менеджер покажет этот раздел и ответит на все вопросы.</p>
-          <Link href="/legal" className="mt-4 inline-flex items-center gap-1 text-brand font-semibold">Как устроена сделка <ArrowRight size={16} /></Link>
+          <div className="mt-6"><RefundExplainer /></div>
+          <Link href="/legal" className="mt-5 inline-flex items-center gap-1 text-brand font-semibold">Как устроена сделка <ArrowRight size={16} /></Link>
         </div>
       </section>
 
@@ -162,6 +164,11 @@ export default function HomePage() {
             <Link href="/arenda-s-vykupom#calculator" className="text-brand font-semibold inline-flex items-center gap-1"><T k="calc.full" /> <ArrowRight size={16} /></Link>
           </div>
           <div className="mt-8"><MiniCalc /></div>
+          <div className="mt-6 grid sm:grid-cols-3 gap-3">
+            {[['/arenda-s-vykupom#examples', 'Готовые примеры', 'Три квартиры с полной стоимостью'], ['/arenda-s-vykupom#early', 'Досрочный выкуп', 'Сколько останется доплатить'], ['/arenda-s-vykupom#rent-vs-own', 'Съём или выкуп', 'Что останется у вас через 10 лет']].map(([href, t, d]) => (
+              <Link key={href} href={href} className="v2-card p-4 flex items-center justify-between gap-3 hover:border-brand transition"><div><div className="font-bold text-ink">{t}</div><div className="text-sm text-ink-2">{d}</div></div><ArrowRight size={18} className="text-brand shrink-0" /></Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -259,9 +266,10 @@ export default function HomePage() {
         </div>
         <div className="v2-container py-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between text-sm text-ink-3">
           <div className="flex items-center gap-2"><span className="w-7 h-7 rounded-lg bg-brand text-ink text-[10px] font-extrabold flex items-center justify-center">MD</span>© {new Date().getFullYear()} md.kz · Rent · Live · Own</div>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/equipment" className="hover:text-ink">Оборудование</Link>
             <Link href="/sellers" className="hover:text-ink">Продавцам</Link>
+            <Link href="/partners" className="hover:text-ink">Партнёрам</Link>
             <Link href="/about" className="hover:text-ink">О компании</Link>
             <Link href="/legal" className="hover:text-ink">Юридическая схема</Link>
             <Link href="/reviews" className="hover:text-ink">Отзывы</Link>

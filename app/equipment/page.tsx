@@ -3,6 +3,7 @@ import Button from '@/components/v2/Button';
 import LeadForm from '@/components/v2/LeadForm';
 import Faq from '@/components/v2/Faq';
 import EquipmentCalc from '@/components/v2/EquipmentCalc';
+import EquipmentExamples from '@/components/v2/EquipmentExamples';
 import EquipmentCatalog from '@/components/v2/EquipmentCatalog';
 import SupplierForm from '@/components/v2/SupplierForm';
 import { EQ_CONDITIONS, EQUIPMENT_TARIFFS } from '@/components/v2/equipment';
@@ -66,6 +67,9 @@ export default function EquipmentPage() {
           <h2 className="v2-h2">Рассчитайте платёж за оборудование</h2>
           <p className="mt-2 text-ink-2">Платёж состоит из выкупа и арендной платы. Выберите стоимость, взнос, срок и ставку.</p>
           <div className="mt-8"><EquipmentCalc /></div>
+          <h3 className="mt-12 text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Готовые примеры</h3>
+          <p className="mt-2 text-ink-2">Три варианта с полной стоимостью, включая комиссию.</p>
+          <div className="mt-6"><EquipmentExamples /></div>
         </div>
       </section>
 

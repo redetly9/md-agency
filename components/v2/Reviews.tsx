@@ -21,7 +21,7 @@ export default function Reviews({ withForm = true }: { withForm?: boolean }) {
     <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-start">
       <div>
         {list === null ? <div className="h-32 rounded-2xl bg-slate-100 animate-pulse" /> : list.length === 0 ? (
-          <div className="v2-card p-6 text-ink-2">Отзывы появятся здесь после модерации. Мы публикуем только отзывы реальных клиентов.</div>
+          <div className="v2-card p-6"><div className="font-bold text-ink">Пока отзывов нет</div><div className="mt-1.5 text-ink-2 leading-relaxed">Мы не публикуем выдуманные отзывы. Здесь появятся только истории клиентов, которые подписали договор с MD и прошли проверку менеджера. Станьте первым — форма рядом.</div></div>
         ) : (
           <div className="grid sm:grid-cols-2 gap-4">
             {list.map(r => (
