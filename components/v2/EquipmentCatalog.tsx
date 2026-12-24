@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Stethoscope, Fuel, Factory, ChefHat, Sparkles, Cpu, Satellite, Cog, ArrowRight } from 'lucide-react';
 import { fmt } from './calc';
+import EquipmentArt, { hasArt } from './EquipmentArt';
 import { EQ_CATEGORIES, EQ_TERMS, EQUIPMENT, categoryName, quoteEquipment } from './equipment';
 
 const ICONS: Record<string, React.ReactNode> = {
@@ -47,6 +48,7 @@ export default function EquipmentCatalog() {
               <div className={`relative bg-slate-100 overflow-hidden ${e.images?.[0] ? 'aspect-[4/3]' : 'aspect-[16/9]'}`}>
                 {e.images?.[0]
                   ? <img src={e.images[0]} alt="" className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-500" loading="lazy" />
+                  : hasArt(e.art) ? <EquipmentArt type={e.art!} />
                   : <div className="w-full h-full flex items-center justify-center bg-brand-soft text-brand [&>svg]:w-12 [&>svg]:h-12 [&>svg]:stroke-[1.5]">{ICONS[e.category] || ICONS.other}</div>}
                 {e.price > 0 && <span className="absolute top-2 left-2 px-2 py-1 rounded-lg bg-white/90 backdrop-blur text-[11px] font-semibold text-brand">от {fmt(q.monthly)} ₸/мес</span>}
               </div>

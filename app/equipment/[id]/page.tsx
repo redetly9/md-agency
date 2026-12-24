@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import EquipmentCalc from '@/components/v2/EquipmentCalc';
 import LeadForm from '@/components/v2/LeadForm';
 import { fmt } from '@/components/v2/calc';
+import EquipmentArt, { hasArt } from '@/components/v2/EquipmentArt';
 import { EQUIPMENT, EQ_CONDITIONS, categoryName } from '@/components/v2/equipment';
 
 export function generateStaticParams() { return EQUIPMENT.map(e => ({ id: e.id })); }
@@ -24,6 +25,9 @@ export default function EquipmentItemPage({ params }: { params: { id: string } }
 
       <div className="mt-4 grid lg:grid-cols-[1fr_400px] gap-8 items-start">
         <div className="min-w-0">
+          {images.length === 0 && hasArt(e.art) && (
+            <div className="rounded-3xl overflow-hidden aspect-[16/9] relative"><EquipmentArt type={e.art!} /><span className="absolute bottom-3 right-3 px-2.5 py-1.5 rounded-lg bg-white/90 text-[11px] text-ink-2">Иллюстрация, не фото товара</span></div>
+          )}
           {images.length > 0 && (
             <>
               <div className="rounded-3xl overflow-hidden bg-slate-100 aspect-[4/3] sm:aspect-[16/10]"><img src={images[0]} alt={e.title} className="w-full h-full object-contain" /></div>
