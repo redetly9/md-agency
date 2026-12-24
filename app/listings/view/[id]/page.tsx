@@ -49,13 +49,15 @@ export default function ListingPage() {
     try { const c = sessionStorage.getItem(`md_snap_${id}`); if (c) { snap = JSON.parse(c); setFallbackImg(snap.imageSrc || ''); } } catch {}
     // Показываем карточку сразу, а подробности (все фото, описание) подставляем, когда они загрузятся
     const hasSnap = !!snap?.price;
+    // Краткое описание из карточки каталога — показываем его, пока не загрузилось полное или если оно не пришло
+    const snapDesc = typeof snap?.description === 'string' && !/^Описание отсутствует$/i.test(snap.description.trim()) ? snap.description.trim() : '';
     if (hasSnap) setL({
-        id: String(id), title: '', description: '', imageSrc: snap.imageSrc || '', price: Number(snap.price) || 0,
+        id: String(id), title: snap.title || '', description: snapDesc, imageSrc: snap.imageSrc || '', price: Number(snap.price) || 0,
         city: snap.city || '', district: snap.district || '', street: snap.street || '',
         roomCount: String(snap.roomCount || ''), area: String(snap.area || '').replace(/\s*м²/, ''), floor: String(snap.floor || ''),
         additionalDetails: { city: '', houseType: '', complex: '', buildYear: '', area: '', bathroom: '', ceilingHeight: '', floor: '', condition: '' },
       });
-    fetchListing(String(id)).then(d => { if (d || !hasSnap) setL(d); });
+    fetchListing(String(id)).then(d => { if (d) setL({ ...d, description: d.description || snapDesc }); else if (!hasSnap) setL(null); });
   }, [id]);
   useEffect(() => { const sync = () => setCmp(loadCompare().some(x => x.id === String(id))); sync(); window.addEventListener('md_compare', sync); return () => window.removeEventListener('md_compare', sync); }, [id]);
 
@@ -73,6 +75,12 @@ export default function ListingPage() {
   const snap = { id: String(l.id), imageSrc: img, price: l.price, roomCount: l.roomCount, area: l.area, street: l.street, district: l.district, city: l.city, floor: l.floor };
   const addr = cleanAddr([l.street, l.district, l.city]);
   const title = `${Number(l.roomCount) ? `${l.roomCount}-комн. квартира` : 'Квартира'}${l.area ? `, ${l.area} м²` : ''}`;
+  const q0 = quote(l.price || 0, 30, 360);
+  const d0 = l.additionalDetails || ({} as Listing['additionalDetails']);
+  const about = [
+    `${title}${addr ? ` по адресу ${addr}` : ''}.`,
+    [(d0.floor || l.floor) && `Этаж: ${d0.floor || l.floor}`, d0.houseType && `дом: ${d0.houseType}`, d0.buildYear && `год постройки: ${d0.buildYear}`, d0.condition && `состояние: ${d0.condition}`, d0.ceilingHeight && `потолки: ${d0.ceilingHeight}`, d0.bathroom && `санузел: ${d0.bathroom}`, d0.complex && `ЖК ${d0.complex}`].filter(Boolean).join(', '),
+  ].filter(Boolean).join(' ').replace(/([^.])$/, '$1.');
   const params = [
     [<BedDouble key="1" size={18} />, 'Комнат', l.roomCount], [<Ruler key="2" size={18} />, 'Площадь', l.area ? `${l.area} м²` : ''], [<Layers key="3" size={18} />, 'Этаж', l.additionalDetails?.floor || l.floor],
     [<Building2 key="4" size={18} />, 'Дом', l.additionalDetails?.houseType], [<Calendar key="5" size={18} />, 'Год', l.additionalDetails?.buildYear], [<Paintbrush key="6" size={18} />, 'Состояние', l.additionalDetails?.condition],
@@ -124,12 +132,12 @@ export default function ListingPage() {
           </div>
 
           {l.additionalDetails?.complex && <div className="mt-4 text-sm text-ink-2">ЖК: <b className="text-ink">{l.additionalDetails.complex}</b></div>}
-          {l.description && (
-            <div className="mt-8">
-              <h2 className="text-lg font-bold text-ink">Описание</h2>
-              <p className="mt-2 text-[15px] text-ink-2 leading-relaxed whitespace-pre-line">{strip(l.description)}</p>
-            </div>
-          )}
+          <div className="mt-8">
+            <h2 className="text-lg font-bold text-ink">Описание</h2>
+            <p className="mt-2 text-[15px] text-ink-2 leading-relaxed">{about}</p>
+            {l.description && <p className="mt-3 text-[15px] text-ink-2 leading-relaxed whitespace-pre-line">{strip(l.description)}</p>}
+            <p className="mt-3 text-[15px] text-ink-2 leading-relaxed">По программе MD: взнос от {fmt(q0.down)} ₸ (30%), платёж от {fmt(q0.first)} ₸ в месяц с постепенным снижением, срок до 30 лет. Заезд после подписания договора, без справок о доходах и проверки кредитной истории.</p>
+          </div>
           <a href={`https://2gis.kz/search/${encodeURIComponent(addr)}`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-1 text-sm text-brand font-semibold">Показать на карте 2ГИС <ExternalLink size={14} /></a>
 
           <div className="mt-10">
