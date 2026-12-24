@@ -44,6 +44,7 @@ export type Equipment = {
   price: number;               // в тенге, 0 — цена по запросу
   images: string[];
   manufacturer?: string;
+  sourceUrl?: string;          // откуда взята позиция и ориентировочная цена
   country?: string;
   description?: string;
   specs?: [string, string][];  // характеристики: [название, значение]

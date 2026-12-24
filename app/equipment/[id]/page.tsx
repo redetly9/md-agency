@@ -64,6 +64,7 @@ export default function EquipmentItemPage({ params }: { params: { id: string } }
         </div>
 
         <aside className="lg:sticky lg:top-24 space-y-4">
+          {e.sourceUrl && <a href={e.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-4 inline-block text-sm text-brand font-semibold">Источник цены: AliExpress</a>}
           {e.price > 0 && <EquipmentCalc fixedPrice={e.price} cta="#item-lead" />}
           <div id="item-lead" className="scroll-mt-24">
             <LeadForm title="Заявка на это оборудование" subtitle={`${e.title}${e.price > 0 ? `, ${fmt(e.price)} ₸` : ''}.`} context="equipment" kind="lead"
